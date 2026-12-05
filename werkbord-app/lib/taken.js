@@ -79,6 +79,27 @@ function einde(ritten, datum, behalve) {
   return nrs.length ? Math.max(...nrs) + 1 : 0;
 }
 
+// Zet een rit met een uur op zijn plaats tussen de andere ritten van die dag en nummert de dag 0..n.
+// Vóór de eerste rit met een later uur; zijn er geen latere, dan na de laatste rit met een uur.
+// Ritten zonder uur blijven achteraan (een rit zonder uur gaat zelf achteraan).
+function plaats(ritten, rit) {
+  const anderen = ritten.filter((r) => r.datum === rit.datum && r.id !== rit.id)
+    .sort((a, b) => (a.volgorde ?? 0) - (b.volgorde ?? 0));
+  let i = anderen.length;
+  if (rit.uur) {
+    const later = anderen.findIndex((r) => r.uur && r.uur > rit.uur);
+    if (later >= 0) i = later;
+    else {
+      let laatste = -1;
+      anderen.forEach((r, j) => { if (r.uur) laatste = j; });
+      i = laatste + 1;
+    }
+  }
+  anderen.splice(i, 0, rit);
+  const nr = new Map(anderen.map((r, n) => [r.id, n]));
+  return ritten.map((r) => (nr.has(r.id) && r.datum === rit.datum ? { ...r, volgorde: nr.get(r.id) } : r));
+}
+
 // Klant in het adresboek bewaren of bijwerken (uniek op naam, hoofdletterongevoelig).
 // Lege velden van de rit overschrijven geen bewaarde gegevens.
 function onthoud(staat, rit, iso, nu) {
@@ -156,7 +177,7 @@ export function pasToe(oud, actie, nu = new Date()) {
       controleerRit(r);
       if (staat.ritten.length >= MAX_RITTEN) throw new Fout('Te veel ritten: wis eerst oude ritten');
       const rit = { id: nieuwId('r', staat.ritten, nu), ...r, volgorde: einde(staat.ritten, r.datum), gemaaktOp: iso, klaarOp: '' };
-      staat.ritten.push(rit);
+      staat.ritten = plaats([...staat.ritten, rit], rit);
       if (actie.onthouden === true) onthoud(staat, rit, iso, nu);
       return staat;
     }
@@ -166,9 +187,9 @@ export function pasToe(oud, actie, nu = new Date()) {
       const oudRit = staat.ritten[i];
       const r = ritVelden(ritInvoer, oudRit);
       controleerRit(r);
-      // Naar een andere dag: achteraan die dag.
-      if (r.datum !== oudRit.datum) r.volgorde = einde(staat.ritten, r.datum, r.id);
       staat.ritten[i] = r;
+      // Andere dag of ander uur: opnieuw op uur plaatsen.
+      if (r.datum !== oudRit.datum || r.uur !== oudRit.uur) staat.ritten = plaats(staat.ritten, r);
       if (actie.onthouden === true) onthoud(staat, r, iso, nu);
       return staat;
     }
@@ -204,7 +225,7 @@ export function pasToe(oud, actie, nu = new Date()) {
       const soort = RIT_SOORTEN.includes(actie.soort) ? actie.soort : bron.soort === 'brengen' ? 'ophalen' : 'brengen';
       staat.ritten.push({
         id: nieuwId('r', staat.ritten, nu), soort, datum: actie.datum, uur: '',
-        klant: bron.klant || '', adres: bron.adres || '', telefoon: bron.telefoon || '', wat: bron.wat || '', notitie: '',
+        klant: bron.klant || '', adres: bron.adres || '', telefoon: bron.telefoon || '', wat: bron.wat || '', notitie: bron.notitie || '',
         volgorde: einde(staat.ritten, actie.datum), gemaaktOp: iso, klaarOp: '',
       });
       return staat;

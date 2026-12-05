@@ -172,7 +172,7 @@ test('ritKopie: terugbrengen plannen', () => {
   assert.equal(k.telefoon, '03 123');
   assert.equal(k.wat, '2 kostuums');
   assert.equal(k.uur, '');
-  assert.equal(k.notitie, '');
+  assert.equal(k.notitie, 'achterdeur');
   assert.equal(k.volgorde, 1);
   assert.equal(k.klaarOp, '');
   assert.equal(k.gemaaktOp, dagen(2).toISOString());
@@ -312,4 +312,32 @@ test('LEEG wordt nooit gewijzigd', () => {
 test('onbekende handeling', () => {
   fout(() => pasToe(LEEG, { op: 'ritVliegen' }, nu), 400, /Onbekende/);
   fout(() => pasToe(LEEG, null, nu), 400);
+});
+
+test('ritten met een uur komen op uur tussen de andere ritten', () => {
+  const D = '2026-12-07';
+  let s = nieuweRit(LEEG, { datum: D, klant: 'Tien', uur: '10:00' });
+  s = nieuweRit(s, { datum: D, klant: 'Zonder' });
+  s = nieuweRit(s, { datum: D, klant: 'Negen', uur: '09:00' });
+  s = nieuweRit(s, { datum: D, klant: 'Elf', uur: '11:00' });
+  const volg = (st) => st.ritten.filter((r) => r.datum === D).sort((a, b) => a.volgorde - b.volgorde).map((r) => r.klant);
+  assert.deepEqual(volg(s), ['Negen', 'Tien', 'Elf', 'Zonder']);
+  // Uur wijzigen verplaatst de rit.
+  const tien = s.ritten.find((r) => r.klant === 'Tien');
+  s = pasToe(s, { op: 'ritWijzig', id: tien.id, rit: { uur: '12:00' } }, nu);
+  assert.deepEqual(volg(s), ['Negen', 'Elf', 'Tien', 'Zonder']);
+  // Volgnummers zijn 0..n zonder gaten.
+  assert.deepEqual(s.ritten.map((r) => r.volgorde).sort(), [0, 1, 2, 3]);
+  // Iets anders wijzigen laat de handmatige volgorde staan.
+  const ids = s.ritten.map((r) => r.id).reverse();
+  s = pasToe(s, { op: 'ritVolgorde', datum: D, ids }, nu);
+  const voor = volg(s);
+  s = pasToe(s, { op: 'ritWijzig', id: tien.id, rit: { wat: 'kostuum' } }, nu);
+  assert.deepEqual(volg(s), voor);
+});
+
+test('ritKopie neemt de notitie mee', () => {
+  let s = nieuweRit(LEEG, { datum: '2026-12-07', klant: 'A', notitie: 'bel aan bij buren' });
+  s = pasToe(s, { op: 'ritKopie', id: s.ritten[0].id, datum: '2026-12-09', soort: 'brengen' }, nu);
+  assert.equal(s.ritten[1].notitie, 'bel aan bij buren');
 });

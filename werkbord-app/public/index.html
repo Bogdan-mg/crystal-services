@@ -29,32 +29,87 @@
 <div id="app" hidden>
   <header class="kop">
     <h1>Crystal Werkbord</h1>
-    <p class="sub">Strijkatelier · Lodewijk van Berckenlaan 189, Borgerhout · ma–vr 8–18 u</p>
     <p class="stand" id="stand"></p>
   </header>
 
+  <nav class="tabs" role="tablist" aria-label="Onderdelen">
+    <button type="button" role="tab" data-tab="vandaag" aria-selected="true">Vandaag</button>
+    <button type="button" role="tab" data-tab="ritten" aria-selected="false">Ritten<span class="tab-bol" id="tab-achter" hidden></span></button>
+    <button type="button" role="tab" data-tab="taken" aria-selected="false">Taken</button>
+    <button type="button" role="tab" data-tab="klanten" aria-selected="false">Klanten</button>
+  </nav>
+
   <main>
-    <section class="tegels" id="tegels" aria-label="Overzicht"></section>
-
-    <button type="button" class="knop hoofd breed" id="nieuw">+ Nieuwe taak</button>
-
-    <section class="kaart" id="eerst">
-      <h2>Eerst doen <small id="vandaag"></small></h2>
-      <div id="eerst-lijst"></div>
+    <!-- Vandaag -->
+    <section class="paneel" id="p-vandaag" role="tabpanel">
+      <h2 class="dagtitel" id="v-datum"></h2>
+      <div class="tegels vijf" id="v-tegels" aria-label="Overzicht vandaag"></div>
+      <div class="knoppenrij">
+        <button type="button" class="knop hoofd" data-nieuwe-rit>+ Nieuwe rit</button>
+        <a class="knop" id="v-route" target="_blank" rel="noopener">Route van vandaag</a>
+      </div>
+      <div class="route-delen" id="v-route-delen" hidden></div>
+      <p class="hint" id="v-route-uitleg"></p>
+      <div id="v-achter"></div>
+      <h2 class="titel">Ritten vandaag</h2>
+      <div id="v-ritten"></div>
+      <h2 class="titel">Taken voor vandaag</h2>
+      <div id="v-taken"></div>
     </section>
 
-    <section id="wacht-blok" hidden>
-      <h2 class="titel">Wacht op iemand anders</h2>
-      <ul class="taken" id="wacht-lijst"></ul>
+    <!-- Ritten -->
+    <section class="paneel" id="p-ritten" role="tabpanel" hidden>
+      <div class="dagkiezer">
+        <div class="week">
+          <button type="button" class="knop rond" id="week-terug" aria-label="Vorige week">‹</button>
+          <span id="week-naam"></span>
+          <button type="button" class="knop rond" id="week-verder" aria-label="Volgende week">›</button>
+        </div>
+        <div class="dagen" id="r-dagen"></div>
+        <label id="r-ander-veld" hidden>Andere dag<input type="date" id="r-ander"></label>
+      </div>
+      <div id="r-achter"></div>
+      <h2 class="dagtitel" id="r-datum"></h2>
+      <div class="knoppenrij">
+        <button type="button" class="knop hoofd" data-nieuwe-rit>+ Rit op deze dag</button>
+        <a class="knop" id="r-route" target="_blank" rel="noopener">🗺 Route</a>
+      </div>
+      <div class="route-delen" id="r-route-delen" hidden></div>
+      <p class="hint" id="r-route-uitleg"></p>
+      <div id="r-lijst"></div>
     </section>
 
-    <h2 class="titel">Alles per soort</h2>
-    <div id="soorten"></div>
-    <p id="melding" class="fout" role="alert"></p>
+    <!-- Taken (bestaand werkbord) -->
+    <section class="paneel" id="p-taken" role="tabpanel" hidden>
+      <section class="tegels" id="tegels" aria-label="Overzicht taken"></section>
+
+      <button type="button" class="knop hoofd breed" id="nieuw">+ Nieuwe taak</button>
+
+      <section class="kaart" id="eerst">
+        <h2>Eerst doen <small id="vandaag"></small></h2>
+        <div id="eerst-lijst"></div>
+      </section>
+
+      <section id="wacht-blok" hidden>
+        <h2 class="titel">Wacht op iemand anders</h2>
+        <ul class="taken" id="wacht-lijst"></ul>
+      </section>
+
+      <h2 class="titel" id="per-soort">Alles per soort</h2>
+      <div id="soorten"></div>
+      <p id="melding" class="fout" role="alert"></p>
+    </section>
+
+    <!-- Klanten -->
+    <section class="paneel" id="p-klanten" role="tabpanel" hidden>
+      <label class="zoek">Zoek klant<input type="search" id="k-zoek" autocomplete="off" placeholder="Naam, adres of telefoon"></label>
+      <div id="k-lijst"></div>
+    </section>
   </main>
 </div>
 
-<dialog id="formulier">
+<!-- Taak -->
+<dialog id="formulier" class="vol">
   <form id="f" method="dialog" novalidate>
     <div class="f-kop"><h2 id="f-titel">Nieuwe taak</h2><button type="button" class="sluit" data-sluit aria-label="Sluiten">✕</button></div>
     <div class="f-inhoud">
@@ -74,6 +129,56 @@
       <button type="submit" class="knop hoofd" id="f-bewaar">Toevoegen</button>
     </div>
   </form>
+</dialog>
+
+<!-- Rit -->
+<dialog id="ritform" class="vol">
+  <form id="rf" method="dialog" novalidate>
+    <div class="f-kop"><h2 id="rf-titel">Nieuwe rit</h2><button type="button" class="sluit" data-sluit aria-label="Sluiten">✕</button></div>
+    <div class="f-inhoud">
+      <fieldset class="keuze2">
+        <legend>Wat moet er gebeuren?</legend>
+        <label><input type="radio" name="soort" value="ophalen" checked><span>🧺 Ophalen</span></label>
+        <label><input type="radio" name="soort" value="brengen"><span>📦 Brengen</span></label>
+      </fieldset>
+
+      <fieldset class="veld">
+        <legend>Welke dag? *</legend>
+        <div class="dagen" id="rf-dagen"></div>
+        <label id="rf-ander-veld" hidden>Andere dag<input type="date" name="ander"></label>
+      </fieldset>
+
+      <label>Uur ongeveer <small>(mag leeg)</small><input type="time" name="uur" step="900"></label>
+
+      <div class="klantveld">
+        <label>Klant<input name="klant" maxlength="80" autocomplete="off" placeholder="Naam klant of bedrijf"></label>
+        <div class="suggesties" id="rf-sugg" hidden></div>
+      </div>
+      <label>Adres<input name="adres" maxlength="160" autocomplete="off" placeholder="Straat nr, gemeente"></label>
+      <label>Telefoon <small>(mag leeg)</small><input name="telefoon" type="tel" maxlength="30" autocomplete="off" placeholder="bv. 0470 12 34 56"></label>
+      <label>Wat ophalen of brengen? <small>(mag leeg)</small><textarea name="wat" rows="2" maxlength="300" placeholder="bv. 3 zakken strijk, 2 kostuums"></textarea></label>
+      <label>Notitie <small>(mag leeg)</small><textarea name="notitie" rows="2" maxlength="300" placeholder="bv. bellen bij aankomst, 2de verdieping"></textarea></label>
+      <label class="vink groen"><input name="onthouden" type="checkbox"> <span id="rf-onthoud-tekst">Klant onthouden</span></label>
+      <p id="rf-fout" class="fout" role="alert"></p>
+    </div>
+    <div class="f-voet">
+      <button type="button" class="knop gevaar" id="rf-wis" hidden>Wissen</button>
+      <button type="button" class="knop" data-sluit>Annuleren</button>
+      <button type="submit" class="knop hoofd" id="rf-bewaar">Toevoegen</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Terugbrengen plannen -->
+<dialog id="terug" class="blad">
+  <div class="blad-inhoud">
+    <h2>Terugbrengen ook plannen?</h2>
+    <p class="hint" id="terug-wie"></p>
+    <div class="dagen" id="terug-dagen"></div>
+    <label id="terug-ander-veld" hidden>Andere dag<input type="date" id="terug-ander"></label>
+    <p id="terug-fout" class="fout" role="alert"></p>
+    <button type="button" class="knop breed" data-sluit>Nee, niet nu</button>
+  </div>
 </dialog>
 
 <div id="toast" role="status" hidden></div>

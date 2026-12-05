@@ -20,7 +20,9 @@ async function leesBody(req) {
   try { return JSON.parse(tekst || '{}'); } catch { throw new Fout('Ongeldige gegevens'); }
 }
 
-const uit = (staat) => ({ taken: staat.taken || [], soorten: SOORTEN });
+// Altijd alle vier de velden, ook bij een oude staat zonder ritten/adressen.
+const lijst = (v) => (Array.isArray(v) ? v : []);
+const uit = (staat) => ({ taken: lijst(staat?.taken), soorten: SOORTEN, ritten: lijst(staat?.ritten), adressen: lijst(staat?.adressen) });
 
 export default async function handler(req, res) {
   try {

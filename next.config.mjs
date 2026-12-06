@@ -5,6 +5,8 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/index.html', destination: '/', permanent: true },
+      { source: '/en.html', destination: '/en', permanent: true },
+      { source: '/gids-:naam(kostuum-droogkuis-prijs|dekbed-wassen|trouwkleed-reinigen).html', destination: '/gids/:naam', permanent: true },
       { source: '/:pagina(wassalon|zakelijk|contact|over-ons|algemene-voorwaarden|privacy|droogkuis|strijkservice|vragen).html', destination: '/:pagina', permanent: true },
       // Schoenen en motorkleding staan niet meer in het aanbod: oude links gaan naar de startpagina.
       { source: '/:pagina(schoenen|motorkleding){.html}?', destination: '/', permanent: true },
@@ -21,6 +23,15 @@ const nextConfig = {
           // Over ons, algemene voorwaarden, privacy, droogkuis en strijkservice: statische pagina's in de huisstijl.
           source: '/:pagina(over-ons|algemene-voorwaarden|privacy|droogkuis|strijkservice|vragen)',
           destination: '/:pagina.html',
+        },
+        {
+          // Engelse pagina en gidsen: statische pagina's in de huisstijl.
+          source: '/en',
+          destination: '/en.html',
+        },
+        {
+          source: '/gids/:naam(kostuum-droogkuis-prijs|dekbed-wassen|trouwkleed-reinigen)',
+          destination: '/gids-:naam.html',
         },
         {
           source: '/wassalon',

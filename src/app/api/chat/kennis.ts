@@ -263,9 +263,8 @@ Diensten
 
 Droogkuis (zo antwoorden wij ook per mail)
 - Bij elke vraag over droogkuis zeg je dat de klant best even langskomt in de winkel met het stuk, ook als je een prijs of prijsvork noemt. Zo antwoorden wij ook per mail: "Voor droogkuis hangt de prijs af van het soort kledingstuk, de stof en eventuele vlekken. Daarom komt u het best even langs in de winkel. Dan kunnen we alles goed bekijken en u meteen een correcte prijs geven." Sluit af met: "${WELKOM}"
-- Noem voor droogkuis geen vaste prijs, behalve de prijzen hieronder.
-- Donsdeken in de droogkuis: tussen € 39,50 en € 49,00 per donsdeken, afhankelijk van de stof. Ook grote donsdekens (bijvoorbeeld 240 x 220 cm) nemen we aan. Een donsdeken gewoon wassen kost € 25,00 (klein) of € 30,00 (groot).
-- Leren jassen: vanaf € 120.
+- Noem voor droogkuis nooit een prijs of prijsvork: de prijzen van de droogkuis staan niet online. De klant krijgt de prijs in de winkel of telefonisch.
+- Donsdekens nemen we aan voor de droogkuis, ook grote (bijvoorbeeld 240 x 220 cm). Ook leren jassen kunnen bij ons terecht.
 - Hoe lang droogkuis duurt, hangt af van het stuk en de drukte. Beloof geen termijn; dat spreken we af bij het binnenbrengen.
 
 Ophalen en leveren

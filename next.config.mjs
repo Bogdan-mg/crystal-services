@@ -5,7 +5,7 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/index.html', destination: '/', permanent: true },
-      { source: '/:pagina(wassalon|zakelijk|contact|over-ons|algemene-voorwaarden|privacy|droogkuis|strijkservice).html', destination: '/:pagina', permanent: true },
+      { source: '/:pagina(wassalon|zakelijk|contact|over-ons|algemene-voorwaarden|privacy|droogkuis|strijkservice|vragen).html', destination: '/:pagina', permanent: true },
       // Schoenen en motorkleding staan niet meer in het aanbod: oude links gaan naar de startpagina.
       { source: '/:pagina(schoenen|motorkleding){.html}?', destination: '/', permanent: true },
     ];
@@ -19,7 +19,7 @@ const nextConfig = {
         },
         {
           // Over ons, algemene voorwaarden, privacy, droogkuis en strijkservice: statische pagina's in de huisstijl.
-          source: '/:pagina(over-ons|algemene-voorwaarden|privacy|droogkuis|strijkservice)',
+          source: '/:pagina(over-ons|algemene-voorwaarden|privacy|droogkuis|strijkservice|vragen)',
           destination: '/:pagina.html',
         },
         {

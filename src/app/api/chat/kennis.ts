@@ -7,6 +7,8 @@
  * antwoorden die we zelf naar klanten mailen.
  */
 
+export const PARKEREN = 'Er is ruime parkeergelegenheid in de buurt. Overdag vindt u altijd wel een plekje.';
+
 export const CONTACT = {
   adres: 'Lodewijk van Berckenlaan 189, 2140 Borgerhout',
   telefoon: '0494 40 38 41',
@@ -254,6 +256,7 @@ Crystal Services is een wasserij, strijkatelier en droogkuis in Borgerhout (Antw
 
 Contact
 - Adres: ${CONTACT.adres}
+- Parkeren: ${PARKEREN}
 - Telefoon: ${CONTACT.telefoon}
 - E-mail: ${CONTACT.email}
 - BTW-nummer: ${CONTACT.btw}

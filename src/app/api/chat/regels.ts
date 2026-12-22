@@ -1,5 +1,5 @@
 import {
-  ACTIE, CONTACT, OPENINGSUREN, OPENINGSUREN_WASSALON, PRIJSLIJST, WELKOM, sluiting,
+  ACTIE, CONTACT, OPENINGSUREN, OPENINGSUREN_WASSALON, PARKEREN, PRIJSLIJST, WELKOM, sluiting,
   actieLoopt, eur, metKorting, prijsRegel, type Groep, type Stuk,
 } from './kennis';
 
@@ -143,6 +143,9 @@ function basisAntwoord(vraag: string, nu: Date): string {
   const actie = actieLoopt(nu);
   const actieZin = actie ? '\n\nGoed om te weten: in oktober krijgt u 15% korting op alle strijkprijzen.' : '';
 
+  if (/parkeer|parkeren|parking/.test(t)) {
+    return `${PARKEREN} Ons adres is ${CONTACT.adres}.`;
+  }
   if (/droogkuis|stomen|wetclean|kostuum|maatpak|mantel|colbert|trouwjurk|trouwkleed|vlek/.test(t)) {
     if (/dons|deken|dekbed/.test(t)) {
       return `Ja, wij nemen donsdekens aan voor de droogkuis, ook grote. De prijs hangt af van de stof en de maat. Breng de deken gerust even langs in de winkel: dan bekijken we de stof en geven we u meteen de juiste prijs. ${WELKOM}`;

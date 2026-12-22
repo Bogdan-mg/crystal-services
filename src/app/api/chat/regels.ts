@@ -1,5 +1,5 @@
 import {
-  ACTIE, CONTACT, OPENINGSUREN, OPENINGSUREN_WASSALON, PRIJSLIJST, WELKOM,
+  ACTIE, CONTACT, OPENINGSUREN, OPENINGSUREN_WASSALON, PRIJSLIJST, WELKOM, sluiting,
   actieLoopt, eur, metKorting, prijsRegel, type Groep, type Stuk,
 } from './kennis';
 
@@ -130,7 +130,15 @@ function regelVoor(naam: string, actie: boolean): string {
 const BEL = `bel ${CONTACT.telefoon} of mail ${CONTACT.email}`;
 const BEL_ZIN = `Bel ${CONTACT.telefoon} of mail ${CONTACT.email}`;
 
+/** Antwoord op de vraag, met de tijdelijke sluiting erbij als we uren noemen of uitnodigen om langs te komen. */
 export function regelAntwoord(vraag: string, nu = new Date()): string {
+  const antwoord = basisAntwoord(vraag, nu);
+  const dicht = sluiting(nu);
+  const noemtUren = [OPENINGSUREN, WELKOM].some((x) => antwoord.includes(x));
+  return dicht && noemtUren ? `${antwoord}\n\n${dicht}` : antwoord;
+}
+
+function basisAntwoord(vraag: string, nu: Date): string {
   const t = vraag.toLowerCase();
   const actie = actieLoopt(nu);
   const actieZin = actie ? '\n\nGoed om te weten: in oktober krijgt u 15% korting op alle strijkprijzen.' : '';

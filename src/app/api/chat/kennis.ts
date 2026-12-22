@@ -22,6 +22,16 @@ export const OPENINGSUREN =
 // Korte uitnodiging om langs te komen, zoals onderaan onze mails.
 export const WELKOM = 'U bent welkom van maandag tot vrijdag, van 8 tot 18 uur.';
 
+/** Tijdelijke sluiting (zelfde data als public/melding.js). Leeg zodra ze voorbij is. */
+export function sluiting(nu: Date): string {
+  const dag = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(nu);
+  if (dag < '2026-12-22' || dag > '2027-01-03') return '';
+  return (
+    'Let op: wij zijn gesloten van 23 t.e.m. 27 december en van 30 december t.e.m. 3 januari. ' +
+    'Op maandag 28 en dinsdag 29 december zijn wij open, en vanaf maandag 4 januari weer zoals gewoonlijk.'
+  );
+}
+
 export const OPENINGSUREN_WASSALON =
   'Zelfbedieningswassalon: 7 dagen op 7 open, van 8:00 tot 22:00, ook in het weekend en op feestdagen.';
 
@@ -297,6 +307,7 @@ Regels
 export function systeemPrompt(nu: Date): string {
   const actie = actieLoopt(nu);
   const delen = [INSTRUCTIES, OVER_ONS];
+  if (sluiting(nu)) delen.push(sluiting(nu));
   if (actie) delen.push('Lopende actie\n' + ACTIE.tekst.map((t) => '- ' + t).join('\n'));
   delen.push(
     'Prijslijst wasserij en strijk (per stuk)' +

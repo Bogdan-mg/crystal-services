@@ -7,13 +7,13 @@
     if (d < VAN || d > TOT) return;
     var en = document.documentElement.lang === 'en';
     var T = en ? {
-      balk: '<strong>Closed</strong> 23 to 27 December and 30 December to 3 January. <strong>Open</strong> on Monday 28 and Tuesday 29 December.',
+      balk: '<strong>Closed</strong> 23 to 27 December and 30 December to 3 January. <strong>Open</strong> on Monday 28 and Tuesday 29 December. The <strong>self-service laundromat stays open</strong> every day, 8am to 10pm.',
       titel: 'Holiday opening days', knop: 'OK', slot: 'Happy holidays!',
-      rijen: [['Closed', '23 to 27 December'], ['Open', 'Mon 28 and Tue 29 December'], ['Closed', '30 December to 3 January'], ['Open again', 'from Monday 4 January']]
+      rijen: [['Closed', '23 to 27 December'], ['Open', 'Mon 28 and Tue 29 December'], ['Closed', '30 December to 3 January'], ['Open again', 'from Monday 4 January'], ['Laundromat', 'stays open, every day 8am to 10pm']]
     } : {
-      balk: '<strong>Gesloten</strong> van 23 t.e.m. 27 december en van 30 december t.e.m. 3 januari. <strong>Open</strong> op maandag 28 en dinsdag 29 december.',
+      balk: '<strong>Gesloten</strong> van 23 t.e.m. 27 december en van 30 december t.e.m. 3 januari. <strong>Open</strong> op maandag 28 en dinsdag 29 december. Het <strong>zelfbedieningswassalon blijft open</strong>, elke dag van 8:00 tot 22:00.',
       titel: 'Openingsdagen eindejaar', knop: 'Begrepen', slot: 'Prettige feesten!',
-      rijen: [['Gesloten', '23 t.e.m. 27 december'], ['Open', 'ma 28 en di 29 december'], ['Gesloten', '30 december t.e.m. 3 januari'], ['Weer open', 'vanaf maandag 4 januari']]
+      rijen: [['Gesloten', '23 t.e.m. 27 december'], ['Open', 'ma 28 en di 29 december'], ['Gesloten', '30 december t.e.m. 3 januari'], ['Weer open', 'vanaf maandag 4 januari'], ['Wassalon', 'blijft open, elke dag van 8:00 tot 22:00']]
     };
 
     var balk = document.createElement('div');
@@ -26,7 +26,7 @@
     try { if (sessionStorage.getItem(SLEUTEL)) return; } catch (e) {}
     var rijen = T.rijen.map(function (r, i) {
       return '<div style="display:flex;gap:12px;padding:11px 0;border-top:1px solid #D5DBE6;text-align:left;line-height:1.35">' +
-        '<strong style="flex:0 0 92px;color:' + (i % 2 ? '#0B6B42' : '#B3261E') + '">' + r[0] + '</strong><span>' + r[1] + '</span></div>';
+        '<strong style="flex:0 0 102px;color:' + (i % 2 || i > 3 ? '#0B6B42' : '#B3261E') + '">' + r[0] + '</strong><span>' + r[1] + '</span></div>';
     }).join('');
     var o = document.createElement('div');
     o.setAttribute('role', 'dialog');

@@ -28,7 +28,8 @@ export function sluiting(nu: Date): string {
   if (dag < '2026-12-22' || dag > '2027-01-03') return '';
   return (
     'Let op: wij zijn gesloten van 23 t.e.m. 27 december en van 30 december t.e.m. 3 januari. ' +
-    'Op maandag 28 en dinsdag 29 december zijn wij open, en vanaf maandag 4 januari weer zoals gewoonlijk.'
+    'Op maandag 28 en dinsdag 29 december zijn wij open, en vanaf maandag 4 januari weer zoals gewoonlijk. ' +
+    'Het zelfbedieningswassalon blijft wel elke dag open, van 8:00 tot 22:00.'
   );
 }
 

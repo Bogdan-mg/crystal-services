@@ -1,5 +1,5 @@
 import {
-  ACTIE, CONTACT, OPENINGSUREN, OPENINGSUREN_WASSALON, PARKEREN, PRIJSLIJST, WELKOM, sluiting,
+  ACTIE, CONTACT, LAGE_EMISSIE, OPENINGSUREN, OPENINGSUREN_WASSALON, PARKEREN, PRIJSLIJST, WELKOM, sluiting,
   actieLoopt, eur, metKorting, prijsRegel, type Groep, type Stuk,
 } from './kennis';
 
@@ -143,6 +143,9 @@ function basisAntwoord(vraag: string, nu: Date): string {
   const actie = actieLoopt(nu);
   const actieZin = actie ? '\n\nGoed om te weten: in oktober krijgt u 15% korting op alle strijkprijzen.' : '';
 
+  if (/emissie|\blez\b/.test(t)) {
+    return `${LAGE_EMISSIE} ${PARKEREN} Ons adres is ${CONTACT.adres}.`;
+  }
   if (/parkeer|parkeren|parking/.test(t)) {
     return `${PARKEREN} Ons adres is ${CONTACT.adres}.`;
   }

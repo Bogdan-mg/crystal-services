@@ -269,7 +269,7 @@ Openingsuren
 - ${OPENINGSUREN_WASSALON}
 
 Diensten
-- Strijken van kleding, ook te betalen met dienstencheques (enkel voor strijkwerk).
+- Strijken van kleding. Wij werken niet met dienstencheques. Vraagt een klant ernaar, zeg dat vriendelijk; vermeld het anders niet.
 - Wassen en drogen van kleding, bedlinnen, handdoeken en tafellinnen.
 - Droogkuis (met oplosmiddel) en wetcleaning (milieuvriendelijk, op waterbasis) voor pakken, mantels, jassen, jurken en andere kledij die geen gewone was verdraagt. Samen met de klant kiezen we de juiste behandeling.
 - Reiniging van handtassen en leren kledij.

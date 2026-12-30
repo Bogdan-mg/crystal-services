@@ -143,6 +143,10 @@ function basisAntwoord(vraag: string, nu: Date): string {
   const actie = actieLoopt(nu);
   const actieZin = actie ? '\n\nGoed om te weten: in oktober krijgt u 15% korting op alle strijkprijzen.' : '';
 
+  // Eerst: ook als de vraag over een kostuum of een prijs gaat, moet dit antwoord komen.
+  if (/dienst(en)?[\s-]*che|service[\s-]*(voucher|che)|titres?[\s-]*services?/.test(t)) {
+    return 'Nee, wij werken niet met dienstencheques. Uw strijk blijft natuurlijk welkom.';
+  }
   if (/emissie|\blez\b/.test(t)) {
     return `${LAGE_EMISSIE} ${PARKEREN} Ons adres is ${CONTACT.adres}.`;
   }
@@ -159,9 +163,6 @@ function basisAntwoord(vraag: string, nu: Date): string {
     return `${OPENINGSUREN_WASSALON} U kan gewoon binnenlopen; uw was is klaar in ongeveer 60 minuten. Voor de prijzen van het wassalon: ${BEL}.`;
   }
   if (/open|uren|tijden|wanneer|hoe laat|gesloten/.test(t)) return OPENINGSUREN;
-  if (/dienstencheque/.test(t)) {
-    return 'Ja, voor het strijken van uw kleding kan u bij ons betalen met dienstencheques. Breng ze gerust mee bij afgifte.';
-  }
   if (/btw|vat|ondernemingsnummer/.test(t)) return `Ons btw-nummer is ${CONTACT.btw}.`;
   if (/actie|korting|promo|flyer/.test(t)) {
     return actie

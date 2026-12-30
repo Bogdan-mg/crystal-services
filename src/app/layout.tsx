@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "./" },
   icons: { icon: "/favicon-48.png", apple: "/apple-touch-icon.png" },
   title: "Crystal Services | Wasserij & Droogkuis Antwerpen (Borgerhout)",
-  description: "Professionele was-, strijk-, droogkuis- en wetcleaningdienst in Antwerpen. Ook handtassen en leer. Snel, betrouwbaar, ook met dienstencheques. Bel 0494 40 38 41.",
+  description: "Professionele was-, strijk-, droogkuis- en wetcleaningdienst in Antwerpen. Ook handtassen en leer. Snel en betrouwbaar. Bel 0494 40 38 41.",
   keywords: [
     "wasserij Antwerpen",
     "droogkuis Antwerpen",
@@ -16,7 +16,6 @@ export const metadata: Metadata = {
     "wasserij Deurne",
     "wasserij Berchem",
     "wasserij Merksem",
-    "dienstencheques strijken",
   ],
   openGraph: {
     title: "Crystal Services | Wasserij & Droogkuis Antwerpen (Borgerhout)",

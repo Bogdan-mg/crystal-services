@@ -58,7 +58,7 @@ export default function Hero() {
               <div className="bg-gray-900 text-white px-4 py-2 rounded-lg inline-block mb-6">
                 <strong>Snelle Service!</strong>
                 <br />
-                Wij bieden een professionele strijkservice aan, ook voor strijkwerk met dienstencheques.
+                Wij bieden een professionele strijkservice aan.
               </div>
               <p className="text-lg text-gray-700 mb-6">
                 Is strijken voor jou een lastige klus? Of besteed je je vrije tijd liever aan 
